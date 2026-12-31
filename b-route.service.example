@@ -1,0 +1,23 @@
+[Unit]
+Description = Wi-SUN B Route Smart Meter Logger
+After = local-fs.target
+
+[Service]
+Type = simple
+User = root
+Group = root
+WorkingDirectory = /opt/b-route
+ExecStartPre = /opt/b-route/.venv/bin/python /opt/b-route/GetSmartMeterPara.py --config /opt/b-route/SmartMeter.ini
+ExecStart = /opt/b-route/.venv/bin/python /opt/b-route/SmartMeter.py --config /opt/b-route/SmartMeter.ini
+Restart = on-failure
+RestartSec = 10s
+SuccessExitStatus = 2
+RestartPreventExitStatus = 78
+KillSignal = SIGINT
+# Leave time for both PAN scans and adapter setup in ExecStartPre.
+TimeoutStartSec = 4min
+TimeoutStopSec = 30s
+SyslogIdentifier = b-route
+
+[Install]
+WantedBy = multi-user.target

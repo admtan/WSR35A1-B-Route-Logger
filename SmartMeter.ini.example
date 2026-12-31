@@ -1,0 +1,14 @@
+[credential]
+broute_pw =
+broute_id =
+
+[path]
+logfile = /path/to/log/power.log
+nowvalue_power = /path/to/log/b-route_nowpower.txt
+nowvalue_current = /path/to/log/b-route_nowcurrent.txt
+
+[settings]
+serialport = /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_ABCDEFGH-if00-port0
+channel =
+panid =
+address =
